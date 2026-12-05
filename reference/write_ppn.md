@@ -6,14 +6,15 @@ be selectively overridden via the `args` list.
 ## Usage
 
 ``` r
-write_ppn(site_name, args = list(), path = "SIMUL/", eol = NULL)
+write_ppn(site_name, args = list(), path = "PARAM/", eol = NULL)
 ```
 
 ## Arguments
 
 - site_name:
 
-  Character. Station name (used to build the output filename).
+  Character. Station name (used to build the output filename). Must
+  match the project name for AquaCrop to read the file.
 
 - args:
 
@@ -32,7 +33,8 @@ write_ppn(site_name, args = list(), path = "SIMUL/", eol = NULL)
 
 - path:
 
-  Character. Output directory. Default: `"SIMUL/"`.
+  Character. Output directory. Default: `"PARAM/"`, the only location
+  AquaCrop reads program parameters from.
 
 - eol:
 
@@ -42,6 +44,15 @@ write_ppn(site_name, args = list(), path = "SIMUL/", eol = NULL)
 ## Value
 
 Invisibly returns the output file path.
+
+## Details
+
+AquaCrop reads program parameters from `PARAM/<project>.PPn`, where
+`<project>` is the name of the project (`.PRM`) that uses them. A `.PPn`
+written to another directory, or given a name that does not match a
+project, is ignored without error and the FAO defaults apply. Pass the
+same `site_name` used for the project's other input files, and leave
+`path` at its default.
 
 ## See also
 
@@ -65,7 +76,7 @@ Other AquaCrop file writers:
 
 ``` r
 if (FALSE) { # \dontrun{
-# Default parameters
+# Default parameters, written to PARAM/grid_001.PPn
 write_ppn("grid_001")
 
 # Override temperature defaults

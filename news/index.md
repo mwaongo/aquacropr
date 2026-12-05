@@ -2,6 +2,30 @@
 
 ## aquacropr (development version)
 
+### Bug fixes
+
+- [`write_ppn()`](https://mwaongo.github.io/aquacropr/reference/write_ppn.md)
+  now writes to `PARAM/` by default, not `SIMUL/`. AquaCrop only reads
+  program parameters from `PARAM/<project>.PPn`; a `.PPn` written to
+  `SIMUL/` was ignored without any error, so the run silently fell back
+  to the FAO defaults. Verified by simulation: the same non-default
+  parameters change the yields when the file is in `PARAM/` and have no
+  effect from `SIMUL/`. The file must also be named after the project
+  that uses it – a generic name such as `default.PPn` is ignored
+  wherever it sits.
+- [`read_season_out()`](https://mwaongo.github.io/aquacropr/reference/read_season_out.md)
+  returns the `RunNr` column again. It was parsed as an integer, as
+  documented, and then dropped with the rest of the first column, so the
+  returned frame never contained it. Other columns are unaffected;
+  intermediate rows, which carry no run number, get `NA`.
+- `read_season_out(intermediate = TRUE)` returns `NULL` for
+  `$intermediate` with the documented warning when the file holds no
+  10-daily or monthly rows. It previously returned an empty 0 x 0 tibble
+  and never warned, because the `NULL` was coerced before the check that
+  looks for it.
+
+### Project files
+
 - [`write_prm()`](https://mwaongo.github.io/aquacropr/reference/write_prm.md)
   and
   [`write_prm_batch()`](https://mwaongo.github.io/aquacropr/reference/write_prm_batch.md)
@@ -11,6 +35,57 @@
   to run. Set `update_list = FALSE` to skip it.
   [`write_prm_batch()`](https://mwaongo.github.io/aquacropr/reference/write_prm_batch.md)
   writes the list once, after all sites, rather than once per site.
+
+### Documentation
+
+- **The vignettes are now an ordered series, and the files carry that
+  order:** `01-getting-started` (was `settingup`), `02-single-station`
+  (new), `03-regional-grid` (was `regionalsim`), `04-sowing-dates` (was
+  `sowingdate`). Their titles are numbered to match, because
+  `vignette(package = "aquacropr")` sorts the index by title rather than
+  by file name – renaming alone left the regional article ahead of the
+  single-station one. Each article opens with the same breadcrumb
+  showing where it sits, ends by handing over to the next, and links to
+  the others inline instead of naming them in prose. `_pkgdown.yml`
+  lists them in that order and redirects the former article URLs to the
+  new ones.
+- New vignette `02-single-station`, “Single-Station Crop Simulations
+  Using aquacropr”. It runs one station end to end on the bundled
+  `weather` dataset (Wakanda, 1976-2005) with the single-site writers –
+  [`write_climate()`](https://mwaongo.github.io/aquacropr/reference/write_climate.md),
+  [`write_cro()`](https://mwaongo.github.io/aquacropr/reference/write_cro.md),
+  [`write_sol()`](https://mwaongo.github.io/aquacropr/reference/write_sol.md),
+  [`write_gwt()`](https://mwaongo.github.io/aquacropr/reference/write_gwt.md),
+  [`write_man()`](https://mwaongo.github.io/aquacropr/reference/write_man.md),
+  [`write_cal()`](https://mwaongo.github.io/aquacropr/reference/write_cal.md),
+  [`write_ppn()`](https://mwaongo.github.io/aquacropr/reference/write_ppn.md),
+  [`write_prm()`](https://mwaongo.github.io/aquacropr/reference/write_prm.md)
+  – then
+  [`run_aquacrop()`](https://mwaongo.github.io/aquacropr/reference/run_aquacrop.md)
+  and a 30-season yield time series from
+  [`read_season_out()`](https://mwaongo.github.io/aquacropr/reference/read_season_out.md).
+  It closes with a table mapping each single-site writer to its
+  `*_batch()` counterpart, as the entry point to the regional article.
+  The figure it shows is real output of the code in it.
+- `03-regional-grid` is rewritten around the regional dataset bundled
+  with the package (`grid/climate_grid.csv`, `grid/soil_grid.csv`,
+  `grid/grids0p25.gpkg`, 427 cells at 0.25 deg over Burkina Faso), so it
+  now runs end to end with no external download. It covers the current
+  workflow –
+  [`write_gwt_batch()`](https://mwaongo.github.io/aquacropr/reference/write_gwt_batch.md),
+  [`write_ppn()`](https://mwaongo.github.io/aquacropr/reference/write_ppn.md),
+  [`write_sim()`](https://mwaongo.github.io/aquacropr/reference/write_sim.md),
+  `write_cal_batch(params =)` (the old `onset =` / `window_start =` call
+  signature was out of date), and `write_prm_batch(groundwater_path = )`
+  – and ends with a gridded yield map built from
+  [`read_season_out()`](https://mwaongo.github.io/aquacropr/reference/read_season_out.md)
+  joined to the grid geometry. The raw ERA5/HWSD preprocessing moved to
+  an appendix.
+- All four vignettes were revised against the current package. Three
+  corrections matter for anyone following them: the getting-started
+  article was wrapped in a stray markdown
+  \`\`\``fence, which swallowed its YAML header and made pkgdown publish the whole page as one untitled code block; rainfall criterion 4 was described as a cumulative-rainfall threshold in mm, when it compares 10-day rainfall with 10-day ETo and takes`preset_value`as a percentage; and`.PPn`files were shown being written to`SIMUL/`, where AquaCrop never reads them.`04-sowing-dates`gains a full table of the seven rainfall and four thermal criteria with their units and required arguments, a note on the window-end fallback when a criterion is never met, and a runnable example on the bundled`weather\`
+  data in place of a reference to the retired 1 GB OSF archive.
 
 ------------------------------------------------------------------------
 
@@ -189,8 +264,7 @@
 
 - [`find_onset()`](https://mwaongo.github.io/aquacropr/reference/find_onset.md)
   — detect the rainy season onset using a fuzzy logic algorithm. See
-  [`vignette("sowingdate")`](https://mwaongo.github.io/aquacropr/articles/sowingdate.md)
-  for a full worked example.
+  `vignette("sowingdate")` for a full worked example.
 
 #### New writers
 
