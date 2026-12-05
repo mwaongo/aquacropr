@@ -12,13 +12,13 @@ navbar:
       menu:
       - text: Workflow series
       - text: 1. Getting started
-        href: articles/01-getting-started.html
+        href: articles/v01-getting-started.html
       - text: 2. Single-station simulations
-        href: articles/02-single-station.html
+        href: articles/v02-single-station.html
       - text: 3. Regional simulations
-        href: articles/03-regional-grid.html
+        href: articles/v03-regional-grid.html
       - text: 4. Sowing dates
-        href: articles/04-sowing-dates.html
+        href: articles/v04-sowing-dates.html
 
 articles:
 - title: Workflow series
@@ -26,14 +26,15 @@ articles:
     Read in order: set up a project, run one station, scale the same
     sequence to a grid, then go deeper on planting dates.
   contents:
-  - 01-getting-started
-  - 02-single-station
-  - 03-regional-grid
-  - 04-sowing-dates
+  - v01-getting-started
+  - v02-single-station
+  - v03-regional-grid
+  - v04-sowing-dates
 
-# The articles were renamed to carry their reading order; keep the former
-# URLs working for anything that already links to them.
+# The articles carry their reading order in the file name, behind a letter:
+# R rejects names starting with a digit in inst/doc. Keep the URLs that were
+# published before the renaming working.
 redirects:
-- ["articles/settingup.html", "articles/01-getting-started.html"]
-- ["articles/regionalsim.html", "articles/03-regional-grid.html"]
-- ["articles/sowingdate.html", "articles/04-sowing-dates.html"]
+- ["articles/settingup.html", "articles/v01-getting-started.html"]
+- ["articles/regionalsim.html", "articles/v03-regional-grid.html"]
+- ["articles/sowingdate.html", "articles/v04-sowing-dates.html"]

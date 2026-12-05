@@ -18,7 +18,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-**Workflow series:** 1. Getting started (this article) → [2. Single station](02-single-station.html) → [3. Regional grid](03-regional-grid.html) → [4. Sowing dates](04-sowing-dates.html)
+**Workflow series:** 1. Getting started (this article) → [2. Single station](v02-single-station.html) → [3. Regional grid](v03-regional-grid.html) → [4. Sowing dates](v04-sowing-dates.html)
 
 ## Overview
 
@@ -523,6 +523,6 @@ The usual workflow is then to:
 The rest of the `aquacropr` workflow builds on the project structure
 created by `init_aquacrop()`.
 
-**Next: [Single-Station Crop Simulations](02-single-station.html)** — the whole
+**Next: [Single-Station Crop Simulations](v02-single-station.html)** — the whole
 sequence above, carried out for one station on the `weather` dataset
 bundled with the package, from an empty project to a yield time series.

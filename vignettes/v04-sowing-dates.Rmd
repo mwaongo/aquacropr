@@ -20,7 +20,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-**Workflow series:** [1. Getting started](01-getting-started.html) → [2. Single station](02-single-station.html) → [3. Regional grid](03-regional-grid.html) → 4. Sowing dates (this article)
+**Workflow series:** [1. Getting started](v01-getting-started.html) → [2. Single station](v02-single-station.html) → [3. Regional grid](v03-regional-grid.html) → 4. Sowing dates (this article)
 
 ## Overview
 
@@ -60,7 +60,7 @@ the principles for extending it.
 > package: the `weather` dataset (one station, 1976-2005) and the
 > regional climate grid under `system.file("grid", package =
 > "aquacropr")`. Set up a project as in
-> [Single-Station Crop Simulations](02-single-station.html) and the examples
+> [Single-Station Crop Simulations](v02-single-station.html) and the examples
 > below run as they stand.
 
 ## From an AquaCrop criterion to an extensible onset engine
@@ -318,8 +318,8 @@ rather than a closed list of planting rules.
 a larger pipeline — Step 6 in both simulation vignettes, which show the
 criterion chosen here turning into planting dates and then into yields:
 one station in
-[Single-Station Crop Simulations](02-single-station.html), and 427 grid cells,
+[Single-Station Crop Simulations](v02-single-station.html), and 427 grid cells,
 each with onset dates from its own rainfall record, in
-[Regional Crop Simulations](03-regional-grid.html).
+[Regional Crop Simulations](v03-regional-grid.html).
 
 This is the last article in the series.

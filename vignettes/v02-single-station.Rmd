@@ -20,7 +20,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-**Workflow series:** [1. Getting started](01-getting-started.html) → 2. Single station (this article) → [3. Regional grid](03-regional-grid.html) → [4. Sowing dates](04-sowing-dates.html)
+**Workflow series:** [1. Getting started](v01-getting-started.html) → 2. Single station (this article) → [3. Regional grid](v03-regional-grid.html) → [4. Sowing dates](v04-sowing-dates.html)
 
 ## Overview
 
@@ -122,7 +122,7 @@ aquacrop-wakanda/
 (`CLIMATE/`, `SOIL/`, `OUTP/`) assumes you are at the project root. In
 an interactive RStudio session the default `use_rproject = TRUE` also
 writes an `.Rproj` file; pass `use_rproject = FALSE` when the pipeline
-is a plain script. [Getting started](01-getting-started.html) covers version
+is a plain script. [Getting started](v01-getting-started.html) covers version
 pinning, binary caching, and reinitialisation.
 
 ------------------------------------------------------------------------
@@ -148,7 +148,7 @@ The call reports the six files and date range it wrote; pass
 
 **`CLIMATE/` is the registry for the rest of the project.** Every later
 step refers to the site by the name of its climate files — and in
-[Regional Crop Simulations](03-regional-grid.html), the `*_batch()` writers
+[Regional Crop Simulations](v03-regional-grid.html), the `*_batch()` writers
 discover their sites by listing this folder.
 
 ------------------------------------------------------------------------
@@ -311,7 +311,7 @@ that period is the planting date for that year.
 
 `onset = "fixed"` (with `fixed_day`) and `onset = "thermal"` are also
 available, as are criteria beyond AquaCrop's own —
-[Sowing Dates](04-sowing-dates.html) lists all seven criteria with their
+[Sowing Dates](v04-sowing-dates.html) lists all seven criteria with their
 units and the reasoning behind them.
 
 Inspect what the rule yields before simulating anything:
@@ -536,13 +536,13 @@ counterpart. The batch versions discover their sites by listing the
 | Project file | `write_prm()` | `write_prm_batch(site_name = NULL)` |
 | Outputs | one `*PRMseason.OUT` | one `*PRMseason.OUT` per project |
 
-**Next: [Regional Crop Simulations](03-regional-grid.html)** — this sequence
+**Next: [Regional Crop Simulations](v03-regional-grid.html)** — this sequence
 over 427 grid cells, on the climate, soil, and grid data bundled with
 the package, ending in a yield map.
 
 For the calendar step in more depth — the seven rainfall criteria, the
 four thermal ones, and how to add your own — see
-[Sowing Dates](04-sowing-dates.html).
+[Sowing Dates](v04-sowing-dates.html).
 
 ------------------------------------------------------------------------
 

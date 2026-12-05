@@ -20,7 +20,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-**Workflow series:** [1. Getting started](01-getting-started.html) → [2. Single station](02-single-station.html) → 3. Regional grid (this article) → [4. Sowing dates](04-sowing-dates.html)
+**Workflow series:** [1. Getting started](v01-getting-started.html) → [2. Single station](v02-single-station.html) → 3. Regional grid (this article) → [4. Sowing dates](v04-sowing-dates.html)
 
 ## Overview
 
@@ -167,7 +167,7 @@ once per project.
 
 This pipeline processes many grid cells in batch, so it is written as a
 script rather than interactive RStudio work — pass `use_rproject =
-FALSE` (see [Getting started](01-getting-started.html) for why) and capture the
+FALSE` (see [Getting started](v01-getting-started.html) for why) and capture the
 returned path:
 
 ```{r init}
@@ -401,7 +401,7 @@ write_cal_batch(params = cal_params)
 > 10-day rainfall with 10-day ETo, so `preset_value = 50` means *50% of
 > reference evapotranspiration*, not 50 mm. For a plain cumulative
 > rainfall threshold use `criterion = 1` with `preset_value` in mm.
-> [Sowing Dates](04-sowing-dates.html) lists all seven criteria and their
+> [Sowing Dates](v04-sowing-dates.html) lists all seven criteria and their
 > units.
 
 If a cell never satisfies the criterion in a given year, `find_onset()`
@@ -658,7 +658,7 @@ find_onset(site_name = "grid_001", cal_path = "CAL/")
 
 ## Next
 
-**[Sowing Dates](04-sowing-dates.html)** goes into the one step this pipeline
+**[Sowing Dates](v04-sowing-dates.html)** goes into the one step this pipeline
 treats as a single line, Step 6: the seven rainfall criteria and four
 thermal ones behind `write_cal_batch()`, what each takes as a
 threshold, and how to add a criterion of your own without touching the

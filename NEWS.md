@@ -55,8 +55,10 @@
 ## Documentation
 
 - **The vignettes are now an ordered series, and the files carry that order:**
-  `01-getting-started` (was `settingup`), `02-single-station` (new),
-  `03-regional-grid` (was `regionalsim`), `04-sowing-dates` (was `sowingdate`).
+  `v01-getting-started` (was `settingup`), `v02-single-station` (new),
+  `v03-regional-grid` (was `regionalsim`), `v04-sowing-dates` (was `sowingdate`).
+  The `v` is not decoration: `R CMD check` rejects a file name starting
+  with a digit under `inst/doc`, where the vignettes are installed.
   Their titles are numbered to match, because `vignette(package =
   "aquacropr")` sorts the index by title rather than by file name -- renaming
   alone left the regional article ahead of the single-station one. Each
@@ -64,7 +66,7 @@
   handing over to the next, and links to the others inline instead of naming
   them in prose. `_pkgdown.yml` lists them in that order and redirects the
   former article URLs to the new ones.
-- New vignette `02-single-station`, "Single-Station Crop Simulations Using
+- New vignette `v02-single-station`, "Single-Station Crop Simulations Using
   aquacropr". It runs one station end to end on the bundled `weather` dataset
   (Wakanda, 1976-2005) with the single-site writers -- `write_climate()`,
   `write_cro()`, `write_sol()`, `write_gwt()`, `write_man()`, `write_cal()`,
@@ -72,7 +74,7 @@
   time series from `read_season_out()`. It closes with a table mapping each
   single-site writer to its `*_batch()` counterpart, as the entry point to the
   regional article. The figure it shows is real output of the code in it.
-- `03-regional-grid` is rewritten around the regional dataset bundled with the
+- `v03-regional-grid` is rewritten around the regional dataset bundled with the
   package (`grid/climate_grid.csv`, `grid/soil_grid.csv`,
   `grid/grids0p25.gpkg`, 427 cells at 0.25 deg over Burkina Faso), so it now
   runs end to end with no external download. It covers the current workflow --
@@ -88,12 +90,12 @@
   rainfall criterion 4 was described as a cumulative-rainfall threshold in mm,
   when it compares 10-day rainfall with 10-day ETo and takes `preset_value` as
   a percentage; and `.PPn` files were shown being written to `SIMUL/`, where
-  AquaCrop never reads them. `04-sowing-dates` gains a full table of the seven
+  AquaCrop never reads them. `v04-sowing-dates` gains a full table of the seven
   rainfall and four thermal criteria with their units and required arguments,
   a note on the window-end fallback when a criterion is never met, and a
   runnable example on the bundled `weather` data in place of a reference to
   the retired 1 GB OSF archive.
-- The raw-data appendix of `03-regional-grid` no longer errors on its first
+- The raw-data appendix of `v03-regional-grid` no longer errors on its first
   chunk. Two of its pipelines numbered the grid cells with `1:nrow(.)`, a
   magrittr idiom left from before the package moved to `|>`. The native pipe
   does not define `.`, so both chunks stopped with `object '.' not found`;
