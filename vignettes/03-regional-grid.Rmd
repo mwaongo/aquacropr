@@ -753,7 +753,7 @@ pts <- rast("DATA/climate/BF_TX_day_msk.tif") |>
   as_tibble(xy = TRUE) |>
   drop_na() |>
   select(x, y) |>
-  mutate(station = sprintf("grid_%03d", 1:nrow(.))) |>
+  mutate(station = sprintf("grid_%03d", row_number())) |>
   st_as_sf(coords = c("x", "y"), crs = 4326)
 
 # Square grid at 0.25° (ERA5 resolution)
@@ -819,7 +819,7 @@ pivot_raster <- function(tif_path, value_name, prefix_to_remove) {
   rast(tif_path) |>
     as_tibble(xy = TRUE) |>
     drop_na() |>
-    mutate(station = sprintf("grid_%03d", 1:nrow(.)), .after = y) |>
+    mutate(station = sprintf("grid_%03d", row_number()), .after = y) |>
     pivot_longer(
       cols      = -c(station, x, y),
       names_to  = "date",

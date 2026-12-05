@@ -68,6 +68,12 @@
   a note on the window-end fallback when a criterion is never met, and a
   runnable example on the bundled `weather` data in place of a reference to
   the retired 1 GB OSF archive.
+- The raw-data appendix of `03-regional-grid` no longer errors on its first
+  chunk. Two of its pipelines numbered the grid cells with `1:nrow(.)`, a
+  magrittr idiom left from before the package moved to `|>`. The native pipe
+  does not define `.`, so both chunks stopped with `object '.' not found`;
+  they use `row_number()` now. The vignette is knitted with `eval = FALSE`,
+  which is why the build never caught it.
 
 ---
 
