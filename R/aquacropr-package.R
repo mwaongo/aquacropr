@@ -11,7 +11,6 @@
 #' @importFrom fs dir_create
 #' @importFrom fs dir_exists
 #' @importFrom glue glue
-#' @importFrom janitor make_clean_names
 #' @importFrom readr read_csv
 #' @importFrom readr read_fwf
 #' @importFrom readr read_lines

@@ -338,7 +338,7 @@ init_aquacrop <- function(path = ".",
   invisible(readme_path)
 }
 #' Install simulation template files
-#' @keywords internal
+#' @noRd
 .install_templates <- function(path, overwrite) {
   template_files <- c(
     "MaunaLoa.CO2",

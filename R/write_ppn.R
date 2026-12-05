@@ -136,8 +136,9 @@ write_ppn <- function(site_name, args = list(), path = "PARAM/", eol = NULL) {
   )
 
   # ---- Write file ----------------------------------------------------------
-  if (!dir.exists(path)) dir.create(path, recursive = TRUE)
-  file <- file.path(path, paste0(site_name, ".PPn"))
+  path <- .add_trailing_slash(path)
+  fs::dir_create(path, recurse = TRUE)
+  file <- paste0(path, site_name, ".PPn")
 
   readr::write_file(
     x    = paste(paste0(lines, sep), collapse = ""),

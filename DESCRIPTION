@@ -28,7 +28,6 @@ Imports:
     dplyr,
     fs,
     glue,
-    janitor,
     lubridate,
     purrr,
     rappdirs,
@@ -37,6 +36,7 @@ Imports:
     sf,
     stringr,
     tibble,
+    tools,
     utils,
     withr
 Suggests:

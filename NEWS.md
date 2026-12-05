@@ -17,6 +17,14 @@
   with the documented warning when the file holds no 10-daily or monthly rows.
   It previously returned an empty 0 x 0 tibble and never warned, because the
   `NULL` was coerced before the check that looks for it.
+- `write_ppn()` no longer doubles the separator in the path it returns. On the
+  default `path = "PARAM/"` it handed back `PARAM//<site>.PPn`, because it was
+  the only writer building its path with `file.path()` instead of the
+  `.add_trailing_slash()` helper the other fourteen go through. The file was
+  always written to the right place; only the returned string, which is
+  documented and meant to be reused, was malformed.
+- `st_grid()` walks its input with `seq_len(nrow(x))` instead of `1:nrow(x)`,
+  which counts backwards over an empty input rather than doing nothing.
 
 ## Project files
 
@@ -26,6 +34,23 @@
   decide which projects to run. Set `update_list = FALSE` to skip it.
   `write_prm_batch()` writes the list once, after all sites, rather than once
   per site.
+
+## Packaging
+
+- `janitor` is no longer a dependency. It sat in `Imports` and in the
+  namespace, but `make_clean_names()` was never called anywhere in the
+  package.
+- `tools` is declared in `Imports`. The namespace has been importing
+  `file_path_sans_ext()` from it all along without saying so.
+- The `LICENSE` file that `License: MIT + file LICENSE` points to is now
+  shipped. Only `LICENSE.md` existed and it is build-ignored, so the tarball
+  had no `LICENSE` and `R CMD check` reported
+  `Invalid license file pointers: LICENSE`.
+- `.onAttach()` and `.install_templates()` no longer generate reference pages.
+  Both are internal, but `@keywords internal` still writes an `.Rd` file, and
+  pkgdown published them at `reference/dot-onAttach.html` and
+  `reference/dot-install_templates.html`. They are `@noRd` now.
+
 
 ## Documentation
 

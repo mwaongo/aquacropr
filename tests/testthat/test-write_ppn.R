@@ -11,7 +11,9 @@ test_that("write_ppn() writes to PARAM/ by default", {
 
   out <- write_ppn(site_name = "wakanda")
 
-  expect_identical(out, file.path("PARAM/", "wakanda.PPn"))
+  # The returned path is documented, so it must be clean: the default
+  # path already ends in "/" and must not produce "PARAM//wakanda.PPn".
+  expect_identical(out, "PARAM/wakanda.PPn")
   expect_true(file.exists(file.path(proj, "PARAM", "wakanda.PPn")))
   expect_false(dir.exists(file.path(proj, "SIMUL")))
 })
@@ -26,6 +28,20 @@ test_that("write_ppn() honours an explicit path and creates it", {
 
   expect_true(file.exists(out))
   expect_identical(basename(out), "wakanda.PPn")
+})
+
+test_that("write_ppn() gives the same path with or without a trailing slash", {
+  proj <- withr::local_tempdir()
+  withr::local_dir(proj)
+
+  expect_identical(
+    write_ppn(site_name = "a", path = "PARAM/"),
+    "PARAM/a.PPn"
+  )
+  expect_identical(
+    write_ppn(site_name = "b", path = "PARAM"),
+    "PARAM/b.PPn"
+  )
 })
 
 test_that("write_ppn() overrides only the parameters passed in args", {

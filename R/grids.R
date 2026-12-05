@@ -74,7 +74,7 @@ st_grid <- function(x,
   # Create grids
   if (square) {
     # Create squares
-    grids <- lapply(1:nrow(x), function(i) {
+    grids <- lapply(seq_len(nrow(x)), function(i) {
       coords <- sf::st_coordinates(x$geometry[i])
       x_coord <- coords[1]
       y_coord <- coords[2]

@@ -1,5 +1,5 @@
 #' Package Attach Message
-#' @keywords internal
+#' @noRd
 .onAttach <- function(libname, pkgname) {
   version <- utils::packageVersion(pkgname)
   msg <- cli::format_inline(
