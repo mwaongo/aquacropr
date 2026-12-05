@@ -28,8 +28,8 @@
 #'     and attributes `time_crit_code`, `depth_crit_code`. See [create_irr_schedule()]
 #'   - Mode 3: Single numeric value representing allowable depletion of RAW (%, 0-100)
 #' @param version Numeric. AquaCrop version. Default: 7.1
-#' @param eol Character. End-of-line character style. Options: "windows", "linux", or "macos".
-#'   If `NULL` (default), eol is auto-detected.
+#' @param eol Character. End-of-line character style. Options: "windows",
+#'   "unix", "linux", or "macos". If `NULL` (default), eol is auto-detected.
 #' @param crop_length Integer. Optional. Length of crop cycle in days for validation.
 #'   If provided, warns about irrigation events beyond crop harvest.
 #'

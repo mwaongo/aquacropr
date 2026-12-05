@@ -20,9 +20,9 @@
 #' @param verbose Logical. If \code{TRUE} (default), prints progress messages.
 #' @param clean Logical. If \code{TRUE}, removes existing .CAL files from
 #'   \code{path} before writing. Default: \code{FALSE}.
-#' @param eol End-of-line character style. One of \code{"windows"},
-#'   \code{"linux"}, \code{"macos"}. If \code{NULL} (default), auto-detected.
-#'   Overridden per row if an \code{eol} column is present in \code{params}.
+#' @param eol End-of-line character style. One of "windows", "unix", "linux",
+#'   or "macos". If \code{NULL} (default), auto-detected. Overridden per row if
+#'   an \code{eol} column is present in \code{params}.
 #'
 #' @return Invisibly returns a character vector of output file paths, one per
 #'   site.

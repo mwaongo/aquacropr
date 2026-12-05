@@ -16,8 +16,21 @@
 #' @param what Character. One of \code{"AggregationResults"} or
 #'   \code{"DailyResults"}.
 #' @param path Character. Output directory. Default: \code{"SIMUL/"}.
-#' @param eol Character. End-of-line style: \code{"windows"}, \code{"linux"},
-#'   or \code{"macos"}. If \code{NULL} (default), auto-detected.
+#' @param eol Character. End-of-line style: "windows", "unix", "linux", or
+#'   "macos". If \code{NULL} (default), auto-detected.
+#'
+#' @examples
+#' \dontrun{
+#' # Seasonal totals only -- no intermediate aggregation. This is what the
+#' # regional workflow uses, since it reads one yield per season.
+#' write_sim(code = 0)
+#'
+#' # 10-daily intermediate results
+#' write_sim(code = 2, what = "AggregationResults")
+#'
+#' # Daily output: soil water balance (1) and crop development (2)
+#' write_sim(code = c(1, 2), what = "DailyResults")
+#' }
 #'
 #' @return Invisibly returns the output file path.
 #' @export
@@ -57,8 +70,9 @@ write_sim <- function(code, what = c("AggregationResults", "DailyResults"),
                   }
   )
 
-  if (!dir.exists(path)) dir.create(path, recursive = TRUE)
-  file <- file.path(path, paste0(what, ".SIM"))
+  path <- .add_trailing_slash(path)
+  fs::dir_create(path, recurse = TRUE)
+  file <- paste0(path, what, ".SIM")
 
   readr::write_file(
     x    = paste(paste0(lines, sep), collapse = ""),

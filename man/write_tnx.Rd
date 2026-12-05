@@ -37,8 +37,7 @@ write_tnx(
 
 \item{eyear}{End year of the data period (extracted from data if not provided). Default = NULL}
 
-\item{eol}{End-of-line character style for the output file.
-Options: "windows", "unix", "linux", or "macOS". Default = "windows"}
+\item{eol}{End-of-line character style for the output file.}
 
 \item{record_type}{Type of temporal aggregation. Options: 1 = daily, 2 = 10-daily, 3 = monthly. Default = 1}
 

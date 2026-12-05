@@ -10,7 +10,8 @@
 #' @param site_name Character. Name identifier for the management scenario.
 #'   This name is used as the filename (e.g., `"high-fertility"` creates
 #'   `"high-fertility.MAN"`). Default: `"generic-management"`.
-#' @param eol End-of-line character style. Options: "windows","linux", or "macos". If `NULL` (default), eol is auto-detected.
+#' @param eol End-of-line character style. Options: "windows", "unix",
+#'   "linux", or "macos". If `NULL` (default), eol is auto-detected.
 #' @param params Named list of management parameters to override defaults.
 #'   Parameter names must be `var_02` through `var_21`. Any parameters not
 #'   specified will use default values. Set to `NULL` or `list()` to use all defaults.

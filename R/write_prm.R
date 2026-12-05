@@ -23,8 +23,8 @@
 #' @param scenario Climate scenario: "hist", "rcp26", "rcp45", "rcp60", "rcp85",
 #'   "ssp119", "ssp126", "ssp245", "ssp370", "ssp585"
 #' @param write_header Logical. If TRUE (default), writes header. FALSE for batch mode.
-#' @param eol End-of-line character style. Options: "windows", "linux", or "macos".
-#'   If `NULL` (default), eol is auto-detected.
+#' @param eol End-of-line character style. Options: "windows", "unix",
+#'   "linux", or "macos". If `NULL` (default), eol is auto-detected.
 #' @param use_standalone Logical. Whether running in standalone mode (default: TRUE)
 #' @param base_path Character. Base absolute path (required for file existence checking)
 #'
@@ -111,8 +111,9 @@
   crop_start_date_str <- .format_date_string(year, planting_doy)
   crop_end_date_str   <- .format_date_string(year, planting_end_doy)
 
-  if (!dir.exists(path)) dir.create(path, recursive = TRUE)
-  output_file <- file.path(path, paste0(site_name, ".PRM"))
+  path <- .add_trailing_slash(path)
+  fs::dir_create(path, recurse = TRUE)
+  output_file <- paste0(path, site_name, ".PRM")
 
   # PRM path helpers
   climate_path_prm    <- path_for_prm(climate_path,    use_standalone = use_standalone, base_path = base_path)
@@ -256,8 +257,8 @@
 #'   Default: \code{NULL} (April 1st).
 #' @param scenario Character. Climate scenario identifier.
 #'   Default: \code{"hist"}.
-#' @param eol Character. End-of-line style: \code{"windows"}, \code{"linux"},
-#'   or \code{"macos"}. If \code{NULL} (default), eol is auto-detected.
+#' @param eol Character. End-of-line style: "windows", "unix", "linux", or
+#'   "macos". If \code{NULL} (default), eol is auto-detected.
 #' @param use_standalone Logical. Whether paths are formatted for AquaCrop
 #'   standalone mode. Default: \code{TRUE}.
 #' @param base_path Character. Base absolute path. Default: \code{getwd()}.
@@ -265,6 +266,39 @@
 #'   is (re)written in \code{path} from the \code{.PRM} files it contains.
 #'
 #' @return Invisibly returns the output file path.
+#'
+#' @examples
+#' \dontrun{
+#' # Planting dates derived from the onset calendar written by write_cal(),
+#' # with a groundwater table. This is the single-station vignette's call.
+#' write_prm(
+#'   site_name        = "wakanda",
+#'   crop_name        = "maize",
+#'   calendar_path    = "CAL/",
+#'   groundwater_path = "SOIL/"
+#' )
+#'
+#' # Fixed planting dates instead of an onset calendar: supply one row per
+#' # season. `crop_duration` closes the growing cycle.
+#' write_prm(
+#'   site_name         = "wakanda",
+#'   crop_name         = "maize",
+#'   planting_schedule = data.frame(
+#'     year         = 2019:2020,
+#'     planting_doy = c(166, 172)
+#'   ),
+#'   crop_duration     = 120
+#' )
+#'
+#' # Leave LIST/ListProjects.txt alone, e.g. when writing projects one by one
+#' # and refreshing the list once at the end.
+#' write_prm(
+#'   site_name     = "wakanda",
+#'   crop_name     = "maize",
+#'   calendar_path = "CAL/",
+#'   update_list   = FALSE
+#' )
+#' }
 #'
 #' @family AquaCrop file writers
 #' @export
@@ -374,8 +408,9 @@ write_prm <- function(
   }
 
   #  Write PRM file
-  if (!dir.exists(path)) dir.create(path, recursive = TRUE)
-  output_file <- file.path(path, paste0(site_name, ".PRM"))
+  path <- .add_trailing_slash(path)
+  fs::dir_create(path, recurse = TRUE)
+  output_file <- paste0(path, site_name, ".PRM")
   if (file.exists(output_file)) file.remove(output_file)
 
   for (i in seq_len(nrow(planting_schedule))) {

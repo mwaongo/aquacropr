@@ -28,9 +28,9 @@ Overridden per row if a \code{path} column is present in \code{params}.}
 \item{version}{Numeric. AquaCrop version number. Default: 7.1.
 Overridden per row if a \code{version} column is present in \code{params}.}
 
-\item{eol}{End-of-line character style. One of \code{"windows"},
-\code{"linux"}, \code{"macos"}. If \code{NULL} (default), auto-detected.
-Overridden per row if an \code{eol} column is present in \code{params}.}
+\item{eol}{End-of-line character style. One of "windows", "unix", "linux",
+or "macos". If \code{NULL} (default), auto-detected. Overridden per row if
+an \code{eol} column is present in \code{params}.}
 
 \item{climate_path}{Character. Path to climate files directory. Used for
 auto-discovery of stations when \code{site_name} is absent from

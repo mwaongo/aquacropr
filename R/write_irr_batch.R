@@ -22,8 +22,8 @@
 #' @param version Numeric. AquaCrop version number. Default: 7.1.
 #' @param crop_length Integer. Length of crop cycle in days. If provided,
 #'   events or rules beyond crop_length will trigger a warning. Default: NULL.
-#' @param eol End-of-line character style. One of "windows", "linux", "macos".
-#'   If NULL (default), eol is auto-detected.
+#' @param eol End-of-line character style. One of "windows", "unix", "linux",
+#'   or "macos". If NULL (default), eol is auto-detected.
 #' @param base_path Base absolute path. Default: current working directory.
 #' @param verbose Logical. If TRUE (default), prints progress messages.
 #'   If FALSE, runs silently.

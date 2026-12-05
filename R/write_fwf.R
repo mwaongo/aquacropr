@@ -26,12 +26,11 @@
 #'   Default = \code{"l"}. If a single character is provided for a multi-column data frame,
 #'   it is recycled for all columns.
 #' @param replace_na Character string to use in place of NA values. Default = \code{"NA"}
-#' @param eol End-of-line character style. Options: "windows","linux", or "macos". If `NULL` (default), eol is auto-detected.
-#'   \itemize{
-#'     \item \code{"windows"}: Windows-style line endings (\\r\\n)
-#'     \item \code{"unix"}, \code{"linux"}, \code{"macOS"}: Unix-style line endings (\\n)
-#'   }
-#'   Default = \code{"windows"}
+#' @param eol End-of-line character style. Options: "windows", "unix",
+#'   "linux", or "macos". If `NULL` (default), eol is auto-detected. \itemize{
+#'   \item \code{"windows"}: Windows-style line endings (\\r\\n) \item
+#'   \code{"unix"}, \code{"linux"}, \code{"macOS"}: Unix-style line endings
+#'   (\\n) } Default = \code{"windows"}
 #' @param append Logical. If \code{TRUE}, append to existing file. If \code{FALSE}, overwrite
 #'   existing file. Default = \code{TRUE}
 #'

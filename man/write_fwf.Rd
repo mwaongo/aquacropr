@@ -40,12 +40,11 @@ it is recycled for all columns.}
 
 \item{replace_na}{Character string to use in place of NA values. Default = \code{"NA"}}
 
-\item{eol}{End-of-line character style. Options: "windows","linux", or "macos". If \code{NULL} (default), eol is auto-detected.
-\itemize{
-\item \code{"windows"}: Windows-style line endings (\\r\\n)
-\item \code{"unix"}, \code{"linux"}, \code{"macOS"}: Unix-style line endings (\\n)
-}
-Default = \code{"windows"}}
+\item{eol}{End-of-line character style. Options: "windows", "unix",
+"linux", or "macos". If \code{NULL} (default), eol is auto-detected. \itemize{
+\item \code{"windows"}: Windows-style line endings (\\r\\n) \item
+\code{"unix"}, \code{"linux"}, \code{"macOS"}: Unix-style line endings
+(\\n) } Default = \code{"windows"}}
 
 \item{append}{Logical. If \code{TRUE}, append to existing file. If \code{FALSE}, overwrite
 existing file. Default = \code{TRUE}}

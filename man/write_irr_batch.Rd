@@ -50,8 +50,8 @@ discovery. Default: "CLIMATE/".}
 \item{crop_length}{Integer. Length of crop cycle in days. If provided,
 events or rules beyond crop_length will trigger a warning. Default: NULL.}
 
-\item{eol}{End-of-line character style. One of "windows", "linux", "macos".
-If NULL (default), eol is auto-detected.}
+\item{eol}{End-of-line character style. One of "windows", "unix", "linux",
+or "macos". If NULL (default), eol is auto-detected.}
 
 \item{base_path}{Base absolute path. Default: current working directory.}
 

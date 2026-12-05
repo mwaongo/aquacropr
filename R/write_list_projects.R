@@ -9,8 +9,8 @@
 #' `.PRM` files currently present in `path`.
 #'
 #' @param path Directory holding the `.PRM` files. Default: `"LIST/"`
-#' @param eol End-of-line character style. Options: "windows", "linux", or
-#'   "macos". If `NULL` (default), eol is auto-detected.
+#' @param eol End-of-line character style. Options: "windows", "unix",
+#'   "linux", or "macos". If `NULL` (default), eol is auto-detected.
 #'
 #' @return Invisibly returns the path to `ListProjects.txt`, or `NULL` when
 #'   `path` does not exist.
@@ -26,7 +26,7 @@
 
   projects <- basename(fs::dir_ls(path, glob = "*.PRM", type = "file"))
 
-  output_file <- file.path(path, "ListProjects.txt")
+  output_file <- paste0(.add_trailing_slash(path), "ListProjects.txt")
 
   readr::write_file(
     x    = if (length(projects) == 0L) "" else paste0(paste(projects, collapse = sep), sep),

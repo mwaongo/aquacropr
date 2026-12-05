@@ -12,8 +12,8 @@
 #'   Valid textures: "sand", "loamy sand", "sandy loam", "loam", "silt loam", "silt",
 #'   "sandy clay loam", "clay loam", "silty clay loam", "sandy clay", "silty clay", "clay".
 #'   Default = "loam"
-#' @param eol End-of-line character style. Options: "windows","linux", or "macos". If `NULL` (default), eol is auto-detected.
-#'   Options: "windows", "unix", "linux", or "macOS". Default = "windows"
+#' @param eol End-of-line character style. Options: "windows", "unix",
+#'   "linux", or "macos". If `NULL` (default), eol is auto-detected.
 #' @param initial_cc Numeric. Initial canopy cover that can be reached without water stress (%).
 #'   Use -9.00 for automatic calculation by AquaCrop. Default = -9.00
 #' @param initial_biomass Numeric. Biomass produced before simulation start (ton/ha). Default = 0.000

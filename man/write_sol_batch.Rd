@@ -42,7 +42,8 @@ Valid parameters: \code{cn}, \code{rew}, \code{texture}, \code{thickness}.
 
 \item{path}{Output directory path. Default: \code{"SOIL/"}.}
 
-\item{eol}{End-of-line character style. Options: "windows","linux", or "macos". If \code{NULL} (default), eol is auto-detected.}
+\item{eol}{End-of-line character style. Options: "windows", "unix",
+"linux", or "macos". If \code{NULL} (default), eol is auto-detected.}
 
 \item{verbose}{Logical. If \code{TRUE} (default), prints progress messages. If \code{FALSE}, runs silently.}
 

@@ -46,8 +46,8 @@
 #' @param simulation_start_doy Integer. Day of year to start simulation.
 #'   Default: NULL.
 #' @param scenario Character. Scenario name. Default: "hist".
-#' @param eol End-of-line character style. One of "windows", "linux", "macos".
-#'   If NULL (default), eol is auto-detected.
+#' @param eol End-of-line character style. One of "windows", "unix", "linux",
+#'   or "macos". If NULL (default), eol is auto-detected.
 #' @param use_standalone Logical. Use standalone mode? Default: TRUE.
 #' @param base_path Base absolute path. Default: current working directory.
 #' @param verbose Logical. If TRUE (default), prints progress messages.

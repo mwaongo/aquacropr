@@ -56,8 +56,8 @@ Default: auto-generated based on code and data.}
 
 \item{version}{Numeric. AquaCrop version number. Default: 7.1.}
 
-\item{eol}{End-of-line character style. One of "windows", "linux",
-"macos". If NULL (default), auto-detected from the system.}
+\item{eol}{End-of-line character style. One of "windows", "unix", "linux",
+or "macos". If NULL (default), auto-detected from the system.}
 }
 \value{
 Invisibly returns the output file path.

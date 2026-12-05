@@ -18,10 +18,10 @@ write_cli(
 \item{site_name}{Station name or identifier. The .Tnx, .ETo, and .PLU files with this
 station name must exist in the path. Default = "station"}
 
-\item{eol}{End-of-line character style for the output file.
-Options: "windows", "linux", or "macos". If \code{NULL} (default), eol is
-auto-detected from the host operating system, matching the other
-AquaCrop file writers.}
+\item{eol}{End-of-line character style for the output file. Options:
+"windows", "unix", "linux", or "macos". If \code{NULL} (default), eol is auto-
+detected from the host operating system, matching the other AquaCrop file
+writers.}
 
 \item{scenario}{CO2 scenario to use. Options: "hist" (historical/Mauna Loa),
 "rcp26", "rcp45", "rcp60", "rcp85", "ssp119", "ssp126", "ssp245", "ssp370", "ssp585".

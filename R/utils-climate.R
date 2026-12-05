@@ -17,8 +17,8 @@
 #' @param file_ext File extension including the dot (e.g., ".PLU", ".ETo", ".Tnx").
 #' @param syear Start year of the data period. If `NULL`, extracted from data.
 #' @param eyear End year of the data period. If `NULL`, extracted from data.
-#' @param eol End-of-line character style. Options: "windows", "linux", or "macos".
-#'   If `NULL`, auto-detected based on OS.
+#' @param eol End-of-line character style. Options: "windows", "unix",
+#'   "linux", or "macos". If `NULL`, auto-detected based on OS.
 #' @param record_type Type of temporal aggregation:
 #'   - 1 = daily (default)
 #'   - 2 = 10-daily

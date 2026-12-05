@@ -53,8 +53,8 @@ and attributes \code{time_crit_code}, \code{depth_crit_code}. See \code{\link[=c
 
 \item{version}{Numeric. AquaCrop version. Default: 7.1}
 
-\item{eol}{Character. End-of-line character style. Options: "windows", "linux", or "macos".
-If \code{NULL} (default), eol is auto-detected.}
+\item{eol}{Character. End-of-line character style. Options: "windows",
+"unix", "linux", or "macos". If \code{NULL} (default), eol is auto-detected.}
 
 \item{crop_length}{Integer. Optional. Length of crop cycle in days for validation.
 If provided, warns about irrigation events beyond crop harvest.}

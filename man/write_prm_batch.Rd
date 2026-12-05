@@ -90,8 +90,8 @@ Default: NULL.}
 
 \item{scenario}{Character. Scenario name. Default: "hist".}
 
-\item{eol}{End-of-line character style. One of "windows", "linux", "macos".
-If NULL (default), eol is auto-detected.}
+\item{eol}{End-of-line character style. One of "windows", "unix", "linux",
+or "macos". If NULL (default), eol is auto-detected.}
 
 \item{use_standalone}{Logical. Use standalone mode? Default: TRUE.}
 

@@ -14,7 +14,8 @@ The directory is created automatically if it doesn't exist. Default: \code{"MANA
 This name is used as the filename (e.g., \code{"high-fertility"} creates
 \code{"high-fertility.MAN"}). Default: \code{"generic-management"}.}
 
-\item{eol}{End-of-line character style. Options: "windows","linux", or "macos". If \code{NULL} (default), eol is auto-detected.}
+\item{eol}{End-of-line character style. Options: "windows", "unix",
+"linux", or "macos". If \code{NULL} (default), eol is auto-detected.}
 
 \item{params}{Named list of management parameters to override defaults.
 Parameter names must be \code{var_02} through \code{var_21}. Any parameters not

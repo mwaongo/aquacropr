@@ -56,7 +56,9 @@ Passed to \code{\link{write_tnx}} as \code{var_name_max}.}
 "rcp26", "rcp45", "rcp60", "rcp85", "ssp119", "ssp126", "ssp245", "ssp370", "ssp585".
 Default = "hist". See \code{\link{write_cli}} for details on scenarios.}
 
-\item{eol}{End-of-line character style for the output file. Options: "windows", "linux", "macos". If \code{NULL} (default), eol is auto-detected.}
+\item{eol}{End-of-line character style for the output file. Options:
+"windows", "unix", "linux", or "macos". If \code{NULL} (default), eol is auto-
+detected.}
 
 \item{syear}{Start year of the data period (extracted from \code{data} if not provided).
 Default = NULL.

@@ -68,8 +68,8 @@ Default: "Field and irrigation management conditions in the off-season".}
 
 \item{version}{Numeric. AquaCrop version number. Default: 7.1.}
 
-\item{eol}{End-of-line character style. One of "windows", "linux",
-"macos". If NULL (default), auto-detected from the system.}
+\item{eol}{End-of-line character style. One of "windows", "unix", "linux",
+or "macos". If NULL (default), auto-detected from the system.}
 
 \item{base_path}{Base absolute path. Default: current working directory.}
 

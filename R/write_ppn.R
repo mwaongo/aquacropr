@@ -29,8 +29,8 @@
 #'   \code{evap_reduction} (5).
 #' @param path Character. Output directory. Default: \code{"PARAM/"}, the
 #'   only location AquaCrop reads program parameters from.
-#' @param eol Character. End-of-line style: \code{"windows"}, \code{"linux"},
-#'   or \code{"macos"}. If \code{NULL} (default), auto-detected.
+#' @param eol Character. End-of-line style: "windows", "unix", "linux", or
+#'   "macos". If \code{NULL} (default), auto-detected.
 #'
 #' @return Invisibly returns the output file path.
 #'

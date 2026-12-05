@@ -7,7 +7,8 @@
 #' @param site_name Station name or identifier. Default = "station"
 #' @param syear Start year of the data period. Default = 1991
 #' @param eyear End year of the data period. Default = 2020
-#' @param eol End-of-line character style. Options: "windows","linux", or "macos". If `NULL` (default), eol is auto-detected.
+#' @param eol End-of-line character style. Options: "windows", "unix",
+#'   "linux", or "macos". If `NULL` (default), eol is auto-detected.
 #' @param record_type Type of temporal aggregation. Options: 1 = daily, 2 = 10-daily, 3 = monthly. Default = 1
 #' @param first_day First day of record. For 10-daily: 1, 11, or 21; For monthly: 1. Default = 1
 #' @param first_month First month of record (1-12). Default = 1
@@ -100,10 +101,7 @@
 
   # Get end-of-line separator
 
-  if (is.null(eol)) eol <- get_os()
-
-  eol <- match.arg(tolower(eol), choices = c("windows", "linux", "macos"))
-
+  # .get_eol() validates eol and falls back to the host OS when it is NULL.
   sep <- .get_eol(eol = eol)
 
   # Combine all headlines
@@ -132,7 +130,8 @@
 #' @param cn Numeric. Curve Number
 #' @param rew Numeric. Readily evaporable water from top layer (mm)
 #' @param nsoils Integer. Number of soil horizons
-#' @param eol End-of-line character style. Options: "windows","linux", or "macos". If `NULL` (default), eol is auto-detected.
+#' @param eol End-of-line character style. Options: "windows", "unix",
+#'   "linux", or "macos". If `NULL` (default), eol is auto-detected.
 #'
 #' @return Character string containing the formatted header for soil files
 #' @keywords internal
@@ -167,10 +166,7 @@
   )
   # end of line handling
 
-  if (is.null(eol)) eol <- get_os()
-
-  eol <- match.arg(tolower(eol), choices = c("windows", "linux", "macos"))
-
+  # .get_eol() validates eol and falls back to the host OS when it is NULL.
   sep <- .get_eol(eol = eol)
 
   header <- glue::glue(
@@ -215,7 +211,8 @@
 #' @param man Character string naming the management scenario
 #' @param fertilizer Numeric value (0-100) representing soil fertility level as percentage
 #' @param mulch Numeric value (0-100) representing mulch coverage as percentage
-#' @param eol End-of-line character style. Options: "windows","linux", or "macos". If `NULL` (default), eol is auto-detected.
+#' @param eol End-of-line character style. Options: "windows", "unix",
+#'   "linux", or "macos". If `NULL` (default), eol is auto-detected.
 #'
 #' @return Character string with formatted header
 #' @keywords internal
@@ -317,7 +314,8 @@
 #' @param initial_root_depth Numeric. Initial rooting depth (m). Default = -9.00
 #' @param bund_water Numeric. Water stored between bunds (mm). Default = 0.0
 #' @param bund_ec Numeric. EC of water between bunds (dS/m). Default = 0.00
-#' @param eol End-of-line character style. Options: "windows","linux", or "macos". If `NULL` (default), eol is auto-detected.
+#' @param eol End-of-line character style. Options: "windows", "unix",
+#'   "linux", or "macos". If `NULL` (default), eol is auto-detected.
 #' @return Character string containing the formatted header
 #' @keywords internal
 #' @noRd
@@ -459,10 +457,7 @@
   headline_12 <- "=============================================================="
 
   # Get line ending
-  if (is.null(eol)) eol <- get_os()
-
-  eol <- match.arg(tolower(eol), choices = c("windows", "linux", "macos"))
-
+  # .get_eol() validates eol and falls back to the host OS when it is NULL.
   sep <- .get_eol(eol = eol)
 
   # Build complete header
@@ -495,17 +490,15 @@
 #' @param path Character. Directory path
 #' @param crop Character. Crop name
 #' @param site_name Character. Station identifier
-#' @param eol End-of-line character style. Options: "windows","linux", or "macos". If `NULL` (default), eol is auto-detected.
+#' @param eol End-of-line character style. Options: "windows", "unix",
+#'   "linux", or "macos". If `NULL` (default), eol is auto-detected.
 #'
 #' @return NULL (writes to file)
 #' @keywords internal
 #' @noRd
 .write_prm_header <- function(path = path, crop = crop, site_name, eol = NULL) {
 
-  if (is.null(eol)) eol <- get_os()
-
-  eol <- match.arg(tolower(eol), choices = c("windows", "linux", "macos"))
-
+  # .get_eol() validates eol and falls back to the host OS when it is NULL.
   sep <- .get_eol(eol = eol)
 
   line1 <- paste0(.format_string2(crop, "%s", 16), "", sep)

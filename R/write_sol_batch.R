@@ -12,7 +12,8 @@
 #'   Set to `NULL` or `list()` to use all default values for all sites.
 #'   Valid parameters: `cn`, `rew`, `texture`, `thickness`.
 #' @param path Output directory path. Default: `"SOIL/"`.
-#' @param eol End-of-line character style. Options: "windows","linux", or "macos". If `NULL` (default), eol is auto-detected.
+#' @param eol End-of-line character style. Options: "windows", "unix",
+#'   "linux", or "macos". If `NULL` (default), eol is auto-detected.
 #' @param verbose Logical. If `TRUE` (default), prints progress messages. If `FALSE`, runs silently.
 #' @param clean Logical. If `TRUE`, removes existing `.SOL` and `.SW0` files
 #'   from `path` before writing new files. Default: `FALSE`

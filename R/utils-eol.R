@@ -82,8 +82,9 @@ get_os <- function() {
 #' Internal function to return the appropriate end-of-line character sequence
 #' based on the operating system specification.
 #'
-#' @param eol Character string specifying the end-of-line style.
-#'   Options: "windows", "unix", "linux", or "macos". If `NULL` (default), eol style is auto-detected.
+#' @param eol Character string specifying the end-of-line style. Options:
+#'   "windows", "unix", "linux", or "macos". If `NULL` (default), eol style is
+#'   auto-detected.
 #'
 #' @return Character string containing the EOL sequence:
 #'   \itemize{
@@ -95,12 +96,12 @@ get_os <- function() {
 #' @noRd
 .get_eol <- function(eol = NULL) {
     if (is.null(eol)) eol <- get_os()
-    eol <- match.arg(tolower(eol), choices = c("windows", "linux", "macos"))
+    eol <- match.arg(
+      tolower(eol),
+      choices = c("windows", "unix", "linux", "macos")
+    )
 
-    sep <- ifelse(
-      test = eol %in% c("linux", "macos"),
-      yes = "\n",
-      no = "\r\n"
-      )
+    # "unix" is a synonym for linux/macos: everything but Windows uses LF.
+    sep <- if (eol == "windows") "\r\n" else "\n"
     return(sep)
 }

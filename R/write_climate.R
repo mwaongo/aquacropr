@@ -31,7 +31,9 @@
 #' @param scenario CO2 scenario for .CLI file. Options: "hist" (historical/Mauna Loa),
 #'   "rcp26", "rcp45", "rcp60", "rcp85", "ssp119", "ssp126", "ssp245", "ssp370", "ssp585".
 #'   Default = "hist". See \code{\link{write_cli}} for details on scenarios.
-#' @param eol End-of-line character style for the output file. Options: "windows", "linux", "macos". If `NULL` (default), eol is auto-detected.
+#' @param eol End-of-line character style for the output file. Options:
+#'   "windows", "unix", "linux", or "macos". If `NULL` (default), eol is auto-
+#'   detected.
 #' @param quiet Logical. If `TRUE`, suppress the progress messages. Each call
 #'   otherwise reports six lines, which is noisy when writing files for many
 #'   stations at once. Default = `FALSE`.

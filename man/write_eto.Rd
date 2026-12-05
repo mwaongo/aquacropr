@@ -48,8 +48,8 @@ write_et0(
 
 \item{eyear}{End year of the data period (extracted from data if not provided). Default = NULL}
 
-\item{eol}{End-of-line character style. Options: "windows","linux", or "macos". If \code{NULL} (default), eol is auto-detected.
-Options: "windows", "unix", "linux", or "macOS". Default = "windows"}
+\item{eol}{End-of-line character style. Options: "windows", "unix",
+"linux", or "macos". If \code{NULL} (default), eol is auto-detected.}
 
 \item{record_type}{Type of temporal aggregation. Options: 1 = daily, 2 = 10-daily, 3 = monthly. Default = 1}
 

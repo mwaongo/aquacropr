@@ -16,7 +16,9 @@ write_cro(
 
 \item{crop_name}{Name identifier for the crop (used in output filename). Default = "generic-crop-name"}
 
-\item{eol}{End-of-line character style for the output file. Options: "windows", "linux", "macos". If \code{NULL} (default), eol is auto-detected.}
+\item{eol}{End-of-line character style for the output file. Options:
+"windows", "unix", "linux", or "macos". If \code{NULL} (default), eol is auto-
+detected.}
 
 \item{params}{Named list of crop parameter values to override defaults from CropData.
 Parameter names should be var_02 through var_84 (e.g., \code{list(var_02 = 7.0, var_35 = 1.05)}).

@@ -77,8 +77,8 @@ Default: \code{NULL} (April 1st).}
 \item{scenario}{Character. Climate scenario identifier.
 Default: \code{"hist"}.}
 
-\item{eol}{Character. End-of-line style: \code{"windows"}, \code{"linux"},
-or \code{"macos"}. If \code{NULL} (default), eol is auto-detected.}
+\item{eol}{Character. End-of-line style: "windows", "unix", "linux", or
+"macos". If \code{NULL} (default), eol is auto-detected.}
 
 \item{use_standalone}{Logical. Whether paths are formatted for AquaCrop
 standalone mode. Default: \code{TRUE}.}
@@ -95,6 +95,40 @@ Invisibly returns the output file path.
 Creates a \code{.PRM} file for one site across multiple years. The planting
 schedule can be supplied directly or derived from a \code{.CAL} file via
 \code{\link{find_onset}}.
+}
+\examples{
+\dontrun{
+# Planting dates derived from the onset calendar written by write_cal(),
+# with a groundwater table. This is the single-station vignette's call.
+write_prm(
+  site_name        = "wakanda",
+  crop_name        = "maize",
+  calendar_path    = "CAL/",
+  groundwater_path = "SOIL/"
+)
+
+# Fixed planting dates instead of an onset calendar: supply one row per
+# season. `crop_duration` closes the growing cycle.
+write_prm(
+  site_name         = "wakanda",
+  crop_name         = "maize",
+  planting_schedule = data.frame(
+    year         = 2019:2020,
+    planting_doy = c(166, 172)
+  ),
+  crop_duration     = 120
+)
+
+# Leave LIST/ListProjects.txt alone, e.g. when writing projects one by one
+# and refreshing the list once at the end.
+write_prm(
+  site_name     = "wakanda",
+  crop_name     = "maize",
+  calendar_path = "CAL/",
+  update_list   = FALSE
+)
+}
+
 }
 \seealso{
 Other AquaCrop file writers: 

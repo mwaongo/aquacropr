@@ -93,8 +93,8 @@
 #' @param description Character. Description on the first line. Default:
 #'   auto-generated based on onset type and criterion.
 #' @param version Numeric. AquaCrop version number. Default: 7.1.
-#' @param eol End-of-line character style. One of "windows", "linux",
-#'   "macos". If NULL (default), auto-detected from the system.
+#' @param eol End-of-line character style. One of "windows", "unix", "linux",
+#'   or "macos". If NULL (default), auto-detected from the system.
 #'
 #' @return Invisibly returns the output file path.
 #'

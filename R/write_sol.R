@@ -16,7 +16,8 @@
 #'   Must match entries in the `SoilWater` dataset.
 #' @param thickness Numeric vector of horizon thicknesses (m).
 #'   Must have the same length as `texture`.
-#' @param eol End-of-line character style. Options: "windows","linux", or "macos". If `NULL` (default), eol is auto-detected.
+#' @param eol End-of-line character style. Options: "windows", "unix",
+#'   "linux", or "macos". If `NULL` (default), eol is auto-detected.
 #'
 #' @param write_sw0 Logical; if `TRUE`, also write the corresponding `.SW0`
 #'   file by calling [write_swo()]. Default: `TRUE`.

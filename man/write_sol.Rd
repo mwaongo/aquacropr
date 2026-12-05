@@ -60,7 +60,8 @@ Must match entries in the \code{SoilWater} dataset.}
 \item{thickness}{Numeric vector of horizon thicknesses (m).
 Must have the same length as \code{texture}.}
 
-\item{eol}{End-of-line character style. Options: "windows","linux", or "macos". If \code{NULL} (default), eol is auto-detected.}
+\item{eol}{End-of-line character style. Options: "windows", "unix",
+"linux", or "macos". If \code{NULL} (default), eol is auto-detected.}
 
 \item{write_sw0}{Logical; if \code{TRUE}, also write the corresponding \code{.SW0}
 file by calling \code{\link[=write_swo]{write_swo()}}. Default: \code{TRUE}.}

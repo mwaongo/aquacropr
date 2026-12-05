@@ -28,8 +28,8 @@ write_sim(
 
 \item{path}{Character. Output directory. Default: \code{"SIMUL/"}.}
 
-\item{eol}{Character. End-of-line style: \code{"windows"}, \code{"linux"},
-or \code{"macos"}. If \code{NULL} (default), auto-detected.}
+\item{eol}{Character. End-of-line style: "windows", "unix", "linux", or
+"macos". If \code{NULL} (default), auto-detected.}
 }
 \value{
 Invisibly returns the output file path.
@@ -37,4 +37,18 @@ Invisibly returns the output file path.
 \description{
 Writes either \code{AggregationResults.SIM} or \code{DailyResults.SIM}
 to the \code{SIMUL/} subdirectory.
+}
+\examples{
+\dontrun{
+# Seasonal totals only -- no intermediate aggregation. This is what the
+# regional workflow uses, since it reads one yield per season.
+write_sim(code = 0)
+
+# 10-daily intermediate results
+write_sim(code = 2, what = "AggregationResults")
+
+# Daily output: soil water balance (1) and crop development (2)
+write_sim(code = c(1, 2), what = "DailyResults")
+}
+
 }

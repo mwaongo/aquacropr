@@ -25,6 +25,11 @@
   documented and meant to be reused, was malformed.
 - `st_grid()` walks its input with `seq_len(nrow(x))` instead of `1:nrow(x)`,
   which counts backwards over an empty input rather than doing nothing.
+- `write_sim()`, `write_prm()` and the internal list writer no longer double
+  the separator in the path they return, the same defect fixed in
+  `write_ppn()`: all four composed a path that already ended in `/` with
+  `file.path()`. They go through `.add_trailing_slash()` now, like the other
+  writers. The files were always written to the right place.
 
 ## Project files
 
@@ -34,6 +39,17 @@
   decide which projects to run. Set `update_list = FALSE` to skip it.
   `write_prm_batch()` writes the list once, after all sites, rather than once
   per site.
+
+## Features
+
+- `eol = "unix"` is accepted wherever an end-of-line style is taken, as a
+  synonym for `"linux"`/`"macos"`. Five functions already documented it and
+  none accepted it: validation lived in five places, and all five listed only
+  `"windows"`, `"linux"` and `"macos"`. `.get_eol()` is now the single
+  validator -- the four redundant `match.arg()` calls in the header builders
+  are gone -- and the `@param eol` text is identical across the 30 functions
+  that take it.
+
 
 ## Packaging
 
@@ -101,6 +117,12 @@
   does not define `.`, so both chunks stopped with `object '.' not found`;
   they use `row_number()` now. The vignette is knitted with `eval = FALSE`,
   which is why the build never caught it.
+- `write_prm()` and `write_sim()` have examples. They were the only writers
+  without any. The calls shown are the ones the vignettes use, and each was
+  run against a real project before being documented.
+- The `eol` argument of `write_eto()`, `write_plu()`, `write_tnx()` and
+  `write_swo()` no longer claims `Default = "windows"`. All four default to
+  `NULL`, which auto-detects from the host.
 
 ---
 

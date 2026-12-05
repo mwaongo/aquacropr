@@ -7,7 +7,9 @@
 #'
 #' @param path Directory path where the output .CRO file will be written. Default = "CROP/"
 #' @param crop_name Name identifier for the crop (used in output filename). Default = "generic-crop-name"
-#' @param eol End-of-line character style for the output file. Options: "windows", "linux", "macos". If `NULL` (default), eol is auto-detected.
+#' @param eol End-of-line character style for the output file. Options:
+#'   "windows", "unix", "linux", or "macos". If `NULL` (default), eol is auto-
+#'   detected.
 #' @param params Named list of crop parameter values to override defaults from CropData.
 #'   Parameter names should be var_02 through var_84 (e.g., `list(var_02 = 7.0, var_35 = 1.05)`).
 #'   Unspecified parameters use default values from CropData.
