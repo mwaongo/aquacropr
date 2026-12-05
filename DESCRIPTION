@@ -2,8 +2,8 @@ Type: Package
 Package: aquacropr
 Language: en-GB
 Title: R Interface to the FAO AquaCrop Crop Water Productivity Model (v7.0+)
-Version: 0.3.1
-Date: 2026-09-05
+Version: 0.3.0
+Date: 2026-12-05
 Authors@R: c(
     person("Moussa", "Waongo",
            role  = "aut",

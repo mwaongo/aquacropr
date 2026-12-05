@@ -4,10 +4,11 @@
 \alias{write_ppn}
 \title{Write an AquaCrop Program Parameter (.PPn) File}
 \usage{
-write_ppn(site_name, args = list(), path = "SIMUL/", eol = NULL)
+write_ppn(site_name, args = list(), path = "PARAM/", eol = NULL)
 }
 \arguments{
-\item{site_name}{Character. Station name (used to build the output filename).}
+\item{site_name}{Character. Station name (used to build the output filename).
+Must match the project name for AquaCrop to read the file.}
 
 \item{args}{Named list of parameter values to override. Any parameter not
 supplied keeps its AquaCrop default value. Supported names (with defaults):
@@ -24,7 +25,8 @@ supplied keeps its AquaCrop default value. Supported names (with defaults):
 \code{eff_rainfall_pct} (70), \code{showers_per_decade} (2),
 \code{evap_reduction} (5).}
 
-\item{path}{Character. Output directory. Default: \code{"SIMUL/"}.}
+\item{path}{Character. Output directory. Default: \code{"PARAM/"}, the
+only location AquaCrop reads program parameters from.}
 
 \item{eol}{Character. End-of-line style: \code{"windows"}, \code{"linux"},
 or \code{"macos"}. If \code{NULL} (default), auto-detected.}
@@ -36,9 +38,17 @@ Invisibly returns the output file path.
 Creates an AquaCrop program parameter file with default values that can be
 selectively overridden via the \code{args} list.
 }
+\details{
+AquaCrop reads program parameters from \code{PARAM/<project>.PPn}, where
+\code{<project>} is the name of the project (\code{.PRM}) that uses them.
+A \code{.PPn} written to another directory, or given a name that does not
+match a project, is ignored without error and the FAO defaults apply. Pass
+the same \code{site_name} used for the project's other input files, and
+leave \code{path} at its default.
+}
 \examples{
 \dontrun{
-# Default parameters
+# Default parameters, written to PARAM/grid_001.PPn
 write_ppn("grid_001")
 
 # Override temperature defaults

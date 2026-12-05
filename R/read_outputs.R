@@ -124,10 +124,6 @@ read_season_out <- function(file, intermediate = FALSE) {
   season_df <- .parse_lines(tot_idx)
   inter_df <- if (length(inter_idx) > 0L) .parse_lines(inter_idx) else NULL
 
-  season_df <- tibble::as_tibble(season_df[, 2:length(season_df)])
-
-  inter_df <- tibble::as_tibble(inter_df[, 2:length(inter_df)])
-
   if (!intermediate) {
     return(season_df)
   }

@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">aquacropr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -31,15 +31,17 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/regionalsim.html">Regional Crop Simulations Using aquacropr</a></li>
-    <li><a class="dropdown-item" href="articles/settingup.html">Getting Started: Initializing an AquaCrop Project</a></li>
-    <li><a class="dropdown-item" href="articles/sowingdate.html">Onset of the Growing Season: Methods, Limitations, and Sahelian Realities</a></li>
+<li><h6 class="dropdown-header" data-toc-skip>Workflow series</h6></li>
+    <li><a class="dropdown-item" href="articles/01-getting-started.html">1. Getting started</a></li>
+    <li><a class="dropdown-item" href="articles/02-single-station.html">2. Single-station simulations</a></li>
+    <li><a class="dropdown-item" href="articles/03-regional-grid.html">3. Regional simulations</a></li>
+    <li><a class="dropdown-item" href="articles/04-sowing-dates.html">4. Sowing dates</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -108,7 +110,7 @@
 </h3>
 <p>aquacropr ships with a built-in <code>weather</code> dataset containing daily observations for a single station. Inspect it first, then a single call to <code><a href="reference/write_climate.html">write_climate()</a></code> generates all four climate files required by AquaCrop.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span><span class="va">weather</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">weather</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   year month day rain  et0 tmin tmax</span></span>
 <span><span class="co">#&gt; 1 1976     1   1  0.0 3.21  9.2 24.1</span></span>
 <span><span class="co">#&gt; 2 1976     1   2  0.0 3.45 10.1 25.3</span></span>
@@ -293,7 +295,7 @@
 <tr>
 <td>Irrigation</td>
 <td><code><a href="reference/write_irr.html">write_irr()</a></code></td>
-<td><code>write_irr_batch()</code></td>
+<td><code><a href="reference/write_irr_batch.html">write_irr_batch()</a></code></td>
 </tr>
 <tr>
 <td>Irr. schedule</td>
@@ -331,6 +333,13 @@
 </ul>
 </div>
 
+<div class="community">
+<h2 data-toc-skip>Community</h2>
+<ul class="list-unstyled">
+<li><a href="CONTRIBUTING.html">Contributing guide</a></li>
+<li><a href="CODE_OF_CONDUCT.html">Code of conduct</a></li>
+</ul>
+</div>
 
 <div class="citation">
 <h2 data-toc-skip>Citation</h2>
